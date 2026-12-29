@@ -654,14 +654,12 @@ public class AnvilGUI {
             Validate.notNull(clickHandler, "click handler cannot be null");
             Validate.notNull(player, "Player cannot be null");
 
+            ItemStack initialLeftItem = itemLeft;
             if (itemText != null) {
-                if (itemLeft == null) {
-                    itemLeft = new ItemStack(Material.PAPER);
-                }
-
-                ItemMeta paperMeta = itemLeft.getItemMeta();
-                paperMeta.setDisplayName(itemText);
-                itemLeft.setItemMeta(paperMeta);
+                initialLeftItem = itemLeft == null ? new ItemStack(Material.PAPER) : itemLeft.clone();
+                ItemMeta meta = initialLeftItem.getItemMeta();
+                meta.setDisplayName(itemText);
+                initialLeftItem.setItemMeta(meta);
             }
 
             // If no executor is specified, execute all tasks with the BukkitScheduler
@@ -674,7 +672,7 @@ public class AnvilGUI {
                     player,
                     mainThreadExecutor,
                     titleComponent,
-                    new ItemStack[] {itemLeft, itemRight, itemOutput},
+                    new ItemStack[] {initialLeftItem, itemRight, itemOutput},
                     preventClose,
                     geyserCompatibility,
                     interactableSlots,
